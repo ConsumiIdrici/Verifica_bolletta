@@ -125,8 +125,8 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
     <div class="btns"><button type="button" class="ghost" id="addr">Aggiungi lettura</button></div>
   </div></div>
   <div class="btns">
-    <button type="button" class="blue" id="ex">Esempio reale (bolletta gen–lug 2025)</button>
-    <button type="button" class="ghost" id="clr">Svuota</button>
+    <button type="button" class="blue" id="ex">Prova con un esempio</button>
+    <button type="button" class="ghost" id="clr">Svuota i campi</button>
   </div>
 </form>
 
@@ -255,7 +255,7 @@ const eur = x => (x < 0 ? '−' : '') + '€ ' + Math.abs(x).toLocaleString('it-
 const n3 = x => x.toLocaleString('it-IT', { maximumFractionDigits: 3 });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let R = [], manual = {}, last = null;
-const EX = { num: '80062600404228', emis: '2026-10-05', dal: '2025-01-01', al: '2025-07-31', mc: 80.7847, tot: 154.91, matr: '18-477376',
+const EX = { num: '', emis: '2026-10-05', dal: '2025-01-01', al: '2025-07-31', mc: 80.7847, tot: 154.91, matr: '',
   rd: [['2020-12-31', 142], ['2021-12-31', 213], ['2022-03-23', 214], ['2023-12-31', 215], ['2025-01-09', 445], ['2026-05-14', 545], ['2026-12-01', 597]] };
 
 function drawRows() {
@@ -405,7 +405,7 @@ $('gen').onclick = () => { $('txt').value = letter(); };
 $('cp').onclick = () => navigator.clipboard.writeText($('txt').value).then(() => $('cp').textContent = 'Copiato', () => $('cp').textContent = 'Seleziona e copia a mano');
 ['nome', 'cf', 'nasc', 'ind', 'cod', 'matr', 'dpag'].forEach(k => $(k).addEventListener('input', save));
 $('mode').onchange = () => { if ($('txt').value) $('txt').value = letter(); save(); };
-if (!load() || !R.length) example(); else refresh();
+if (!load() || !R.length) { R = [{ d: '', v: '' }, { d: '', v: '' }, { d: '', v: '' }]; manual = {}; refresh(); } else refresh();
 }
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
